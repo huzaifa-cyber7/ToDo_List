@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My To-Do App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>My To-Do App</h2>
+</div>
+
+
+<div class="card">
+    <form action="/add" method="POST" class="add-box">
+        <input type="text" name="task" placeholder="New Task">
+        <button type="submit">Add</button>
+    </form>
+
+    <a href="/clear" class="clear-btn">Clear All Tasks</a>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Task</th>
+            <th>Status</th>
+            <th>Change</th>
+            <th>Done</th>
+            <th>Edit</th>
+        </tr>
+
+        {% for t in tasks %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ t.task }}</td>
+            <td>
+                <span class="status {{ t.status|lower }}">
+                    {{ t.status }}
+                </span>
+            </td>
+            <td>
+                <a class="change-btn" href="/status/{{ t.id }}">Change</a>
+            </td>
+            <td>
+                <a class="done-btn" href="/done/{{ t.id }}">Done</a>
+            </td>
+            <td>
+                <a class="edit-btn" href="/edit/{{ t.id }}">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

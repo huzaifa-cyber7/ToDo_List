@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Task</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="card small-card">
+    <h3>Edit Task</h3>
+
+    <form action="/edit/{{ task.id }}" method="POST">
+        <input type="text" name="task" value="{{ task.task }}">
+        <button type="submit">Update</button>
+    </form>
+
+    <a href="/" class="back">Back</a>
+</div>
+
+</body>
+</html>
